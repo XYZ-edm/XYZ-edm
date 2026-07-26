@@ -82,6 +82,15 @@ Full architecture write-up, measured results, and declared limits in the repo.
 
 <sub>Model weights, calibrated thresholds, and training data stay private. The engineering is the part worth reading.</sub>
 
+<br>
+
+**[NeuroMaze](https://github.com/XYZ-edm/neuromaze)** &mdash; a maze you escape with your mind.
+Continuous mental state drives the throttle; discrete blinks steer. Splitting the two is the whole trick &mdash;
+concentration is a decent dial and a terrible button, which is where most BCI demos fall apart.
+Device-agnostic bridge protocol, so the game never touches hardware.
+
+<sub>Runs with a synthetic signal, no headset required.</sub>
+
 ---
 
 ### How I got here
@@ -95,6 +104,7 @@ Five years, self-taught, no team. The next step is the one I have been aiming at
 ### Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![ONNX](https://img.shields.io/badge/ONNX%20Runtime-005CED?style=flat-square&logo=onnx&logoColor=white)
@@ -111,4 +121,4 @@ Technical conversations, collaboration on embedded and edge AI, and people who w
 
 <br>
 
-> *"If you want it now, that's because you already have it in the future."*
+> *"If you want it now, that's why you'll have it later."*
