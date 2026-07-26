@@ -15,7 +15,9 @@
 I build embedded AI systems end to end &mdash; data, model, decision policy, and the unglamorous reliability work that decides whether any of it survives outside a notebook.
 
 Right now that means **SortSense**: an on-device vision pipeline for waste sorting.
-`detection &rarr; temporal stability gating &rarr; classification &rarr; cost-aware decision policy`
+
+`detection -> temporal stability gating -> classification -> cost-aware decision policy`
+
 No cloud round-trip inside the sorting loop.
 
 ---
