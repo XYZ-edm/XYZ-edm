@@ -16,9 +16,9 @@ I build embedded AI systems end to end &mdash; data, model, decision policy, and
 
 Right now that means **SortSense**: an on-device vision pipeline for waste sorting.
 
-`detection -> temporal stability gating -> classification -> cost-aware decision policy`
-
-No cloud round-trip inside the sorting loop.
+<p align="center">
+  <img src="assets/pipeline.png" alt="SortSense pipeline: detect, gate, classify, decide, log" width="100%">
+</p>
 
 ---
 
@@ -71,6 +71,16 @@ These are from my own held-out evaluation, not a leaderboard. Rejection rate wen
 - Full hardware acceleration is blocked on target hardware I do not physically have yet. The logic is validated on a live webcam feed end to end; the speed work is not.
 
 </details>
+
+---
+
+### Selected work
+
+**[SortSense](https://github.com/XYZ-edm/sortsense)** &mdash; real-time waste sorting with on-device computer vision.
+Detection, classification, and a cost-aware decision policy that knows when *not* to trust itself.
+Full architecture write-up, measured results, and declared limits in the repo.
+
+<sub>Model weights, calibrated thresholds, and training data stay private. The engineering is the part worth reading.</sub>
 
 ---
 
