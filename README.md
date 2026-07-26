@@ -111,4 +111,4 @@ Technical conversations, collaboration on embedded and edge AI, and people who w
 
 <br>
 
-> *"If you want it now, that's why you'll have it later."*
+> *"If you want it now, that's because you already have it in the future."*
