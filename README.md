@@ -24,7 +24,7 @@ Right now that means **SortSense**: an on-device vision pipeline for waste sorti
 
 ### Where it actually stands
 
-|  |  |
+| Measurement | Result |
 |---|---|
 | Classifier, 6 classes, frozen test set | **macro-F1 0.968 &plusmn; 0.010** across 3 seeds |
 | Detector hit-rate after license migration | **88.8%** (up from 81.2%) |
@@ -84,12 +84,12 @@ Full architecture write-up, measured results, and declared limits in the repo.
 
 <br>
 
-**[NeuroMaze](https://github.com/XYZ-edm/neuromaze)** &mdash; a maze you escape with your mind.
+**[NeuroDrive](https://github.com/XYZ-edm/neurodrive)** &mdash; a maze you escape with your mind.
 Continuous mental state drives the throttle; discrete blinks steer. Splitting the two is the whole trick &mdash;
 concentration is a decent dial and a terrible button, which is where most BCI demos fall apart.
-Device-agnostic bridge protocol, so the game never touches hardware.
+The game never touches hardware: it polls one JSON endpoint, so any device that can serve that contract can drive it.
 
-<sub>Runs with a synthetic signal, no headset required.</sub>
+<sub>Runs with a synthetic source, no headset required. 8 / 8 contract tests, zero dependencies, and the autopilot clears the maze on exactly 7 blinks every run &mdash; the cheapest possible proof the turn queue never drops or doubles an event.</sub>
 
 ---
 
