@@ -12,10 +12,10 @@
 
 ### Real-time computer vision that has to work on a box, not in a datacenter.
 
-I build embedded AI systems end to end ‚Äî data, model, decision policy, and the unglamorous reliability work that decides whether any of it survives outside a notebook.
+I build embedded AI systems end to end &mdash; data, model, decision policy, and the unglamorous reliability work that decides whether any of it survives outside a notebook.
 
 Right now that means **SortSense**: an on-device vision pipeline for waste sorting.
-`detection ‚Üí temporal stability gating ‚Üí classification ‚Üí cost-aware decision policy`
+`detection &rarr; temporal stability gating &rarr; classification &rarr; cost-aware decision policy`
 No cloud round-trip inside the sorting loop.
 
 ---
@@ -24,25 +24,25 @@ No cloud round-trip inside the sorting loop.
 
 |  |  |
 |---|---|
-| Classifier, 6 classes, frozen test set | **macro-F1 0.968 ¬± 0.010** across 3 seeds |
+| Classifier, 6 classes, frozen test set | **macro-F1 0.968 &plusmn; 0.010** across 3 seeds |
 | Detector hit-rate after license migration | **88.8%** (up from 81.2%) |
-| Contamination rate vs. naive top-1 decision | **‚àí68%** |
-| Average decision cost vs. naive top-1 | **‚àí44%** |
+| Contamination rate vs. naive top-1 decision | **&minus;68%** |
+| Average decision cost vs. naive top-1 | **&minus;44%** |
 | Automated regression suite | **16 / 16 passing** |
 | Unattended camera loop | 3000-frame soak, no sustained memory growth |
 
-These are from my own held-out evaluation, not a leaderboard. Rejection rate went *up* 51% to buy that contamination drop ‚Äî that trade is deliberate, and it is the entire point of the system.
+These are from my own held-out evaluation, not a leaderboard. Rejection rate went *up* 51% to buy that contamination drop &mdash; that trade is deliberate, and it is the entire point of the system.
 
 <details>
 <summary><b>How the pipeline is put together</b></summary>
 
 <br>
 
-- **Class-agnostic detection** isolates the item. No background subtraction, no assumption of a fixed rig or a neutral backdrop ‚Äî the thing has to work on a real bin in a real room.
+- **Class-agnostic detection** isolates the item. No background subtraction, no assumption of a fixed rig or a neutral backdrop &mdash; the thing has to work on a real bin in a real room.
 - **Crop quality control** runs before anything expensive does. Bad framing, bad focus, bad size: rejected early, cheaply.
 - **Temporal stability gating.** A decision only fires once the object has stopped moving across consecutive frames. Cheap to compute, and it removes most spurious triggers before the classifier ever sees a frame.
 - **Classification** over the stabilised crop.
-- **Cost-aware decision policy** with asymmetric, per-class thresholds. Pushing a wrong item into a clean stream costs far more than sending a good item to residual, so the thresholds are not symmetric and were not hand-guessed ‚Äî they are calibrated against that asymmetry.
+- **Cost-aware decision policy** with asymmetric, per-class thresholds. Pushing a wrong item into a clean stream costs far more than sending a good item to residual, so the thresholds are not symmetric and were not hand-guessed &mdash; they are calibrated against that asymmetry.
 - **Local crop + metadata logging from day one**, so real-world data starts accumulating *before* the model needs it rather than after.
 
 </details>
@@ -53,7 +53,7 @@ These are from my own held-out evaluation, not a leaderboard. Rejection rate wen
 <br>
 
 - **Migrated the detector to an Apache-2.0 model behind an adapter interface.** An AGPL-3.0 dependency sitting in the perception layer is a licensing landmine for anything commercial. The adapter meant six consumer modules changed and the product logic changed zero. Hit-rate improved as a side effect.
-- **Chose 6 explicit classes over "5 classes + a rejection bucket."** Measured, not assumed: residual waste has its own visual signature ‚Äî it is not merely "low confidence on everything else." The rejection formulation was roughly 4.5√ó worse at equivalent coverage.
+- **Chose 6 explicit classes over "5 classes + a rejection bucket."** Measured, not assumed: residual waste has its own visual signature &mdash; it is not merely "low confidence on everything else." The rejection formulation was roughly 4.5&times; worse at equivalent coverage.
 - **Audited label quality across the entire dataset and applied the corrections by hand.** Dominant failure mode: glossy and laminated packaging read as paper.
 - **Deprioritised cloud and active-learning infrastructure I had already built**, because it had been designed ahead of the data volume that would justify it. Building downstream infrastructure before the upstream data exists is a way to look busy, not a way to be right. That one cost me an honest review to admit.
 
@@ -64,7 +64,7 @@ These are from my own held-out evaluation, not a leaderboard. Rejection rate wen
 
 <br>
 
-- The decision thresholds are calibrated and evaluated on the same validation split ‚Äî an optimistic upper bound, not proof of generalisation. Re-validation against live data is queued.
+- The decision thresholds are calibrated and evaluated on the same validation split &mdash; an optimistic upper bound, not proof of generalisation. Re-validation against live data is queued.
 - The cost asymmetry driving those thresholds is a stated assumption, not yet confirmed with a real waste-management operator.
 - Full hardware acceleration is blocked on target hardware I do not physically have yet. The logic is validated on a live webcam feed end to end; the speed work is not.
 
@@ -74,7 +74,7 @@ These are from my own held-out evaluation, not a leaderboard. Rejection rate wen
 
 ### How I got here
 
-January 2022: first LED, first burnt-out resistor ‚Äî in that order. Then Arduino. Then boards I had no business touching. Then a robotics hackathon in Genoa, where I placed in one of the two tracks. Then Raspberry Pi, then training my own models, then applied machine learning and signal processing for human-behaviour research.
+January 2022: first LED, first burnt-out resistor &mdash; in that order. Then Arduino. Then boards I had no business touching. Then a robotics hackathon in Genoa, where I placed in one of the two tracks. Then Raspberry Pi, then training my own models, then applied machine learning and signal processing for human-behaviour research.
 
 Five years, self-taught, no team. The next step is the one I have been aiming at the whole time: building a company.
 
