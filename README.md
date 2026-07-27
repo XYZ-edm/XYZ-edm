@@ -117,7 +117,11 @@ Five years, self-taught, no team. The next step is the one I have been aiming at
 
 ### Open to
 
-Technical conversations, collaboration on embedded and edge AI, and people who want to build something that actually ships. Easiest way to reach me is right here.
+Technical conversations, collaboration on embedded and edge AI, and people who want to build something that actually ships.
+
+Actively looking for a **co-founder** to build a company around this. If you have complementary skills &mdash; go-to-market, hardware ops, fundraising &mdash; and want to build something real rather than talk about it, reach out.
+
+**Email:** xyzrasp@gmail.com
 
 <br>
 
