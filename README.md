@@ -10,7 +10,7 @@
 
 ---
 
-### Real-time computer vision that has to work on a box, not in a datacenter. :flag_it:
+### Real-time computer vision that has to work on a box, not in a datacenter. :flag-it:
 
 I build embedded AI systems end to end &mdash; data, model, decision policy, and the unglamorous reliability work that decides whether any of it survives outside a notebook.
 
