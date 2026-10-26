@@ -1,128 +1,48 @@
-<p align="center">
-  <img src="assets/banner.png" alt="Building autonomous embedded systems" width="100%">
-</p>
+### Hi, I'm XYZ-edm
 
-<p align="center">
-  <img src="https://img.shields.io/badge/focus-computer%20vision-3b82f6?style=for-the-badge">
-  <img src="https://img.shields.io/badge/target-on--device%20%2F%20edge-22d3ee?style=for-the-badge">
-  <img src="https://img.shields.io/badge/building-SortSense-7c3aed?style=for-the-badge">
-</p>
+Self-taught developer in Italy, building since 2022. I make software that runs on the machine in front of you: computer vision on a Jetson board, chess analysis inside the browser, a game you steer with an EEG headset. No cloud, no accounts, your data stays local.
 
----
+## Projects you can try
 
-### Real-time computer vision that has to work on a box, not in a datacenter. <img src="https://flagcdn.com/24x18/it.png" alt="Italy" width="24" height="18">
+### [Arrocco Plus](https://github.com/XYZ-edm/arrocco-plus) · browser extension (Chrome, Safari)
 
-I build embedded AI systems end to end &mdash; data, model, decision policy, and the unglamorous reliability work that decides whether any of it survives outside a notebook.
+Free, unlimited analysis of your online chess games, computed on your own computer with Stockfish 19: move-by-move review, deep statistics, puzzles from your mistakes, and a small neural network fine-tuned to play like you.
 
-Right now that means **SortSense**: an on-device vision pipeline for waste sorting.
+**Try it:** load the `extension/` folder in `chrome://extensions`. Interface in Italian.
 
-<p align="center">
-  <img src="assets/pipeline.png" alt="SortSense pipeline: detect, gate, classify, decide, log" width="100%">
-</p>
+### [NeuroDrive](https://github.com/XYZ-edm/neurodrive) · browser game
 
----
+A maze you drive with your mind: focus is the throttle, calm is the brake, blinks steer. Works without a headset.
 
-### Where it actually stands
+**Try it:** [play in your browser](https://XYZ-edm.github.io/neurodrive/).
 
-| Measurement | Result |
+### [SortSense](https://github.com/XYZ-edm/sortsense) · computer vision on an NVIDIA Jetson
+
+A recycling bin that photographs each item, classifies it and only sorts it when it is confident enough; otherwise it goes to general waste.
+
+The repo is an architecture write-up with runnable sample code. Model weights and training data are private.
+
+## Where SortSense really is
+
+| | |
 |---|---|
-| Classifier, 6 classes, frozen test set | **macro-F1 0.968 &plusmn; 0.010** across 3 seeds |
-| Detector hit-rate after license migration | **88.8%** (up from 81.2%) |
-| Contamination rate vs. naive top-1 decision | **&minus;68%** |
-| Average decision cost vs. naive top-1 | **&minus;44%** |
-| Automated regression suite | **16 / 16 passing** |
-| Unattended camera loop | 3000-frame soak, no sustained memory growth |
+| Runs on | Jetson Orin Nano, 25 frames/s end to end with TensorRT |
+| Curated test set (6 classes) | 97% macro-F1 |
+| Real photos from my own webcam | **about 51% accuracy**. This gap is the actual problem |
+| Next step | a fixed camera, plate and light inside a physical prototype, then a benchmark on real objects |
 
-These are from my own held-out evaluation, not a leaderboard. Rejection rate went *up* 51% to buy that contamination drop &mdash; that trade is deliberate, and it is the entire point of the system.
+I publish the webcam number on purpose: lab accuracy says little about a bin in a real room.
 
-<details>
-<summary><b>How the pipeline is put together</b></summary>
+## How I work
 
-<br>
+- I measure before I believe. TensorRT FP16 was faster, but it flipped 1 sorting decision out of 121 compared with the original model, so production uses FP32.
+- I write down negative results. Two plausible explanations for the 97% → 51% gap (image squashing, tight crops) were tested and ruled out.
+- Every project keeps a test suite that runs with one command.
 
-- **Class-agnostic detection** isolates the item. No background subtraction, no assumption of a fixed rig or a neutral backdrop &mdash; the thing has to work on a real bin in a real room.
-- **Crop quality control** runs before anything expensive does. Bad framing, bad focus, bad size: rejected early, cheaply.
-- **Temporal stability gating.** A decision only fires once the object has stopped moving across consecutive frames. Cheap to compute, and it removes most spurious triggers before the classifier ever sees a frame.
-- **Classification** over the stabilised crop.
-- **Cost-aware decision policy** with asymmetric, per-class thresholds. Pushing a wrong item into a clean stream costs far more than sending a good item to residual, so the thresholds are not symmetric and were not hand-guessed &mdash; they are calibrated against that asymmetry.
-- **Local crop + metadata logging from day one**, so real-world data starts accumulating *before* the model needs it rather than after.
+Tools I use most: Python, PyTorch, TensorRT, OpenCV, JavaScript and TypeScript, React, Raspberry Pi, Arduino, Blender for the 3D-printed parts.
 
-</details>
+## Contact
 
-<details>
-<summary><b>Engineering decisions I'd defend in an interview</b></summary>
-
-<br>
-
-- **Migrated the detector to an Apache-2.0 model behind an adapter interface.** An AGPL-3.0 dependency sitting in the perception layer is a licensing landmine for anything commercial. The adapter meant six consumer modules changed and the product logic changed zero. Hit-rate improved as a side effect.
-- **Chose 6 explicit classes over "5 classes + a rejection bucket."** Measured, not assumed: residual waste has its own visual signature &mdash; it is not merely "low confidence on everything else." The rejection formulation was roughly 4.5&times; worse at equivalent coverage.
-- **Audited label quality across the entire dataset and applied the corrections by hand.** Dominant failure mode: glossy and laminated packaging read as paper.
-- **Deprioritised cloud and active-learning infrastructure I had already built**, because it had been designed ahead of the data volume that would justify it. Building downstream infrastructure before the upstream data exists is a way to look busy, not a way to be right. That one cost me an honest review to admit.
-
-</details>
-
-<details>
-<summary><b>Known limits (because a metric without a caveat is marketing)</b></summary>
-
-<br>
-
-- The decision thresholds are calibrated and evaluated on the same validation split &mdash; an optimistic upper bound, not proof of generalisation. Re-validation against live data is queued.
-- The cost asymmetry driving those thresholds is a stated assumption, not yet confirmed with a real waste-management operator.
-- Full hardware acceleration is blocked on target hardware I do not physically have yet. The logic is validated on a live webcam feed end to end; the speed work is not.
-
-</details>
-
----
-
-### Selected work
-
-**[SortSense](https://github.com/XYZ-edm/sortsense)** &mdash; real-time waste sorting with on-device computer vision.
-Detection, classification, and a cost-aware decision policy that knows when *not* to trust itself.
-Full architecture write-up, measured results, and declared limits in the repo.
-
-<sub>Model weights, calibrated thresholds, and training data stay private. The engineering is the part worth reading.</sub>
-
-<br>
-
-**[NeuroDrive](https://github.com/XYZ-edm/neurodrive)** &mdash; a maze you escape with your mind.
-Continuous mental state drives the throttle; discrete blinks steer. Splitting the two is the whole trick &mdash;
-concentration is a decent dial and a terrible button, which is where most BCI demos fall apart.
-The game never touches hardware: it polls one JSON endpoint, so any device that can serve that contract can drive it.
-
-<sub>Runs with a synthetic source, no headset required. 8 / 8 contract tests, zero dependencies, and the autopilot clears the maze on exactly 7 blinks every run &mdash; the cheapest possible proof the turn queue never drops or doubles an event.</sub>
-
----
-
-### How I got here
-
-January 2022: first LED, first burnt-out resistor &mdash; in that order. Then Arduino. Then boards I had no business touching. Then a robotics hackathon in Genoa, where I placed in one of the two tracks. Then Raspberry Pi, then training my own models, then applied machine learning and signal processing for human-behaviour research.
-
-Five years, self-taught, no team. The next step is the one I have been aiming at the whole time: building a company.
-
----
-
-### Stack
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![ONNX](https://img.shields.io/badge/ONNX%20Runtime-005CED?style=flat-square&logo=onnx&logoColor=white)
-![NVIDIA Jetson](https://img.shields.io/badge/NVIDIA%20Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
----
-
-### Open to
-
-Technical conversations, collaboration on embedded and edge AI, and people who want to build something that actually ships.
-
-Actively looking for a **co-founder** to build a company around this. If you have complementary skills &mdash; go-to-market, hardware ops, fundraising &mdash; and want to build something real rather than talk about it, reach out.
+Open to technical conversations and to people who want to build SortSense with me: hardware, product, or waste-management operators interested in a test.
 
 **Email:** xyzrasp@gmail.com
-
-<br>
-
-> *"If you want it now, that's why you'll have it later."*
