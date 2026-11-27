@@ -1,48 +1,38 @@
-### Hi, I'm XYZ-edm
+### High-school student in Italy. I build things people can actually use.
 
-Self-taught developer in Italy, building since 2022. I make software that runs on the machine in front of you: computer vision on a Jetson board, chess analysis inside the browser, a game you steer with an EEG headset. No cloud, no accounts, your data stays local.
+Self-taught since 2022: computer vision, chess analysis, brain signals. Everything runs on your own device, no cloud.
 
-## Projects you can try
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://github.com/XYZ-edm/arrocco-plus"><img src="assets/arrocco-plus.png" alt="Arrocco Plus reviewing a chess game move by move"></a>
+<h3>Arrocco Plus</h3>
+Free, unlimited reviews of your online chess games, computed on your laptop by Stockfish 19. Plus an AI trained to play like you.
+<br><br>
+<b><a href="https://github.com/XYZ-edm/arrocco-plus/releases/latest">Download</a></b> · <a href="https://github.com/XYZ-edm/arrocco-plus">Code</a><br>
+<sub>Chrome and Safari extension · Italian interface</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://XYZ-edm.github.io/neurodrive/"><img src="assets/neurodrive.png" alt="NeuroDrive maze with focus and calm meters"></a>
+<h3>NeuroDrive</h3>
+Escape a maze with your mind: focus accelerates, calm brakes, blinks steer. No EEG headset? The keyboard works too.
+<br><br>
+<b><a href="https://XYZ-edm.github.io/neurodrive/">Play now</a></b> · <a href="https://github.com/XYZ-edm/neurodrive">Code</a><br>
+<sub>Runs in the browser</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://github.com/XYZ-edm/sortsense"><img src="assets/sortsense.png" alt="SortSense pipeline: detect, gate, classify, decide, log"></a>
+<h3>SortSense</h3>
+A recycling bin that looks at each item and sorts it by itself. All the AI runs on a small NVIDIA Jetson board, 25 frames per second.
+<br><br>
+<b><a href="https://github.com/XYZ-edm/sortsense">How it works</a></b><br>
+<sub>Physical prototype in progress</sub>
+</td>
+</tr>
+</table>
 
-### [Arrocco Plus](https://github.com/XYZ-edm/arrocco-plus) · browser extension (Chrome, Safari)
+**Now:** building the SortSense prototype, a real bin with a fixed camera and light. The hard part: 97% accuracy on curated photos drops to about 51% on real webcam photos, and closing that gap is the job.
 
-Free, unlimited analysis of your online chess games, computed on your own computer with Stockfish 19: move-by-move review, deep statistics, puzzles from your mistakes, and a small neural network fine-tuned to play like you.
+**Open to:** a co-founder for SortSense (hardware, or someone in waste management), collaborations and internships.
 
-**Try it:** load the `extension/` folder in `chrome://extensions`. Interface in Italian.
-
-### [NeuroDrive](https://github.com/XYZ-edm/neurodrive) · browser game
-
-A maze you drive with your mind: focus is the throttle, calm is the brake, blinks steer. Works without a headset.
-
-**Try it:** [play in your browser](https://XYZ-edm.github.io/neurodrive/).
-
-### [SortSense](https://github.com/XYZ-edm/sortsense) · computer vision on an NVIDIA Jetson
-
-A recycling bin that photographs each item, classifies it and only sorts it when it is confident enough; otherwise it goes to general waste.
-
-The repo is an architecture write-up with runnable sample code. Model weights and training data are private.
-
-## Where SortSense really is
-
-| | |
-|---|---|
-| Runs on | Jetson Orin Nano, 25 frames/s end to end with TensorRT |
-| Curated test set (6 classes) | 97% macro-F1 |
-| Real photos from my own webcam | **about 51% accuracy**. This gap is the actual problem |
-| Next step | a fixed camera, plate and light inside a physical prototype, then a benchmark on real objects |
-
-I publish the webcam number on purpose: lab accuracy says little about a bin in a real room.
-
-## How I work
-
-- I measure before I believe. TensorRT FP16 was faster, but it flipped 1 sorting decision out of 121 compared with the original model, so production uses FP32.
-- I write down negative results. Two plausible explanations for the 97% → 51% gap (image squashing, tight crops) were tested and ruled out.
-- Every project keeps a test suite that runs with one command.
-
-Tools I use most: Python, PyTorch, TensorRT, OpenCV, JavaScript and TypeScript, React, Raspberry Pi, Arduino, Blender for the 3D-printed parts.
-
-## Contact
-
-Open to technical conversations and to people who want to build SortSense with me: hardware, product, or waste-management operators interested in a test.
-
-**Email:** xyzrasp@gmail.com
+**Contact:** xyzrasp@gmail.com
