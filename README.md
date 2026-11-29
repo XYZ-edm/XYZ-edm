@@ -21,17 +21,15 @@ Escape a maze with your mind: focus accelerates, calm brakes, blinks steer. No E
 <sub>Runs in the browser</sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://github.com/XYZ-edm/sortsense"><img src="assets/sortsense.png" alt="SortSense pipeline: detect, gate, classify, decide, log"></a>
+<a href="https://smartbin.surge.sh/en/"><img src="assets/sortsense.png" alt="Cutaway view of the SortSense bin: camera arm, motorised plate and the four compartments"></a>
 <h3>SortSense</h3>
-A recycling bin that looks at each item and sorts it by itself. All the AI runs on a small NVIDIA Jetson board, 25 frames per second.
+A recycling bin that looks at each item and sorts it by itself. It is built: a motorised plate turns and tips, and the item lands in one of four compartments.
 <br><br>
-<b><a href="https://github.com/XYZ-edm/sortsense">How it works</a></b><br>
-<sub>Physical prototype in progress</sub>
+<b><a href="https://smartbin.surge.sh/en/">Take it apart in 3D</a></b> · <a href="https://github.com/XYZ-edm/sortsense">How it works</a><br>
+<sub>Vision on an NVIDIA Jetson</sub>
 </td>
 </tr>
 </table>
-
-**Now:** building the SortSense prototype, a real bin with a fixed camera and light. The hard part: 97% accuracy on curated photos drops to about 51% on real webcam photos, and closing that gap is the job.
 
 **Open to:** a co-founder for SortSense (hardware, or someone in waste management), collaborations and internships.
 
