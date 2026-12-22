@@ -1,4 +1,4 @@
-### I design and build working things: hardware, computer vision, software.
+### I'm Elio. I design and build working things: hardware, computer vision, software.
 
 High-school student in Italy, self-taught since 2022. **Looking for a co-founder** → xyzrasp@gmail.com
 
