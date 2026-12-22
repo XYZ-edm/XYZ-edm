@@ -16,7 +16,7 @@ Put an item on the plate. A camera recognises it, the plate turns and tips, and 
 
 **[Explore it in 3D →](https://smartbin.surge.sh/en/)** · [Vision code](https://github.com/XYZ-edm/sortsense)
 
-**Co-founder wanted:** someone strong in hardware, or who knows waste management from the inside.
+**Lurking is free. So is emailing me.** → [xyzrasp@gmail.com](mailto:xyzrasp@gmail.com)
 
 ## Also built
 
