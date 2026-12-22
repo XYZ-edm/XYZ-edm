@@ -4,7 +4,7 @@ High-school student in Italy, self-taught since 2022. **Looking for a co-founder
 
 ## SortSense: a bin that sorts waste by itself
 
-<a href="https://smartbin.surge.sh/en/"><img src="assets/sortsense.gif" width="100%" alt="3D model of the SortSense bin: a plate turns and tips, dropping a can and then a newspaper into different compartments"></a>
+<a href="https://smartbin.surge.sh/en/"><img src="assets/sortsense.webp" width="100%" alt="3D model of the SortSense bin: a plate turns and tips, dropping a can and then a newspaper into different compartments"></a>
 <sub>3D model of the bin. The real one is built and sorting.</sub>
 
 Put an item on the plate. A camera recognises it, the plate turns and tips, and it lands in one of four bags.
@@ -21,7 +21,7 @@ Put an item on the plate. A camera recognises it, the plate turns and tips, and 
 ## Also built
 
 <h3>Arrocco Plus</h3>
-<a href="https://github.com/XYZ-edm/arrocco-plus"><img align="left" width="380" src="assets/arrocco-plus.gif" alt="Arrocco Plus stepping through the end of a chess game, rating each move"></a>
+<a href="https://github.com/XYZ-edm/arrocco-plus"><img align="left" width="380" src="assets/arrocco-plus.webp" alt="Arrocco Plus stepping through the end of a chess game, rating each move"></a>
 
 Browser extension that reviews your online chess games move by move, free and unlimited, on your own computer. Includes an AI trained to play like you.
 
@@ -31,7 +31,7 @@ Browser extension that reviews your online chess games move by move, free and un
 <br clear="all">
 
 <h3>NeuroDrive</h3>
-<a href="https://XYZ-edm.github.io/neurodrive/"><img align="left" width="380" src="assets/neurodrive.gif" alt="NeuroDrive: an arrow drives through a maze while focus and calm meters move"></a>
+<a href="https://XYZ-edm.github.io/neurodrive/"><img align="left" width="380" src="assets/neurodrive.webp" alt="NeuroDrive: an arrow drives through a maze while focus and calm meters move"></a>
 
 A maze you drive with brain signals: focus accelerates, calm brakes, blinks steer. No headset needed to try it.
 
