@@ -1,36 +1,54 @@
-### High-school student in Italy. I build things people can actually use.
+### I design and build working things: hardware, computer vision, software.
 
-Self-taught since 2022: computer vision, chess analysis, brain signals. Everything runs on your own device, no cloud.
+High-school student in Italy, self-taught since 2022. **Looking for a co-founder** → xyzrasp@gmail.com
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<a href="https://github.com/XYZ-edm/arrocco-plus"><img src="assets/arrocco-plus.png" alt="Arrocco Plus reviewing a chess game move by move"></a>
+## SortSense: a bin that sorts waste by itself
+
+<a href="https://smartbin.surge.sh/en/"><img src="assets/sortsense.gif" width="100%" alt="3D model of the SortSense bin: a plate turns and tips, dropping a can and then a newspaper into different compartments"></a>
+<sub>3D model of the bin. The real one is built and sorting.</sub>
+
+Put an item on the plate. A camera recognises it, the plate turns and tips, and it lands in one of four bags.
+
+- **Mechanism:** 3D-printed rotating and tilting plate, two stepper motors driven by an Arduino
+- **Vision:** runs on an NVIDIA Jetson inside the machine, no cloud
+- **Self-levelling:** the camera reads printed markers and puts the plate back level
+- **Plug and go:** ready to sort about 34 seconds after power-on
+
+**[Explore it in 3D →](https://smartbin.surge.sh/en/)** · [Vision code](https://github.com/XYZ-edm/sortsense)
+
+**Co-founder wanted:** someone strong in hardware, or who knows waste management from the inside.
+
+## Also built
+
 <h3>Arrocco Plus</h3>
-Free, unlimited reviews of your online chess games, computed on your laptop by Stockfish 19. Plus an AI trained to play like you.
-<br><br>
-<b><a href="https://github.com/XYZ-edm/arrocco-plus/releases/latest">Download</a></b> · <a href="https://github.com/XYZ-edm/arrocco-plus">Code</a><br>
-<sub>Chrome and Safari extension · Italian interface</sub>
-</td>
-<td width="33%" valign="top">
-<a href="https://XYZ-edm.github.io/neurodrive/"><img src="assets/neurodrive.png" alt="NeuroDrive maze with focus and calm meters"></a>
+<a href="https://github.com/XYZ-edm/arrocco-plus"><img align="left" width="380" src="assets/arrocco-plus.gif" alt="Arrocco Plus stepping through the end of a chess game, rating each move"></a>
+
+Browser extension that reviews your online chess games move by move, free and unlimited, on your own computer. Includes an AI trained to play like you.
+
+**[Download](https://github.com/XYZ-edm/arrocco-plus/releases/latest)** · [Code](https://github.com/XYZ-edm/arrocco-plus)<br>
+<sub>Stockfish 19 · Chrome and Safari · Italian interface</sub>
+
+<br clear="all">
+
 <h3>NeuroDrive</h3>
-Escape a maze with your mind: focus accelerates, calm brakes, blinks steer. No EEG headset? The keyboard works too.
-<br><br>
-<b><a href="https://XYZ-edm.github.io/neurodrive/">Play now</a></b> · <a href="https://github.com/XYZ-edm/neurodrive">Code</a><br>
-<sub>Runs in the browser</sub>
-</td>
-<td width="33%" valign="top">
-<a href="https://smartbin.surge.sh/en/"><img src="assets/sortsense.png" alt="Cutaway view of the SortSense bin: camera arm, motorised plate and the four compartments"></a>
-<h3>SortSense</h3>
-A recycling bin that looks at each item and sorts it by itself. It is built: a motorised plate turns and tips, and the item lands in one of four compartments.
-<br><br>
-<b><a href="https://smartbin.surge.sh/en/">Take it apart in 3D</a></b> · <a href="https://github.com/XYZ-edm/sortsense">How it works</a><br>
-<sub>Vision on an NVIDIA Jetson</sub>
-</td>
-</tr>
-</table>
+<a href="https://XYZ-edm.github.io/neurodrive/"><img align="left" width="380" src="assets/neurodrive.gif" alt="NeuroDrive: an arrow drives through a maze while focus and calm meters move"></a>
 
-**Open to:** a co-founder for SortSense (hardware, or someone in waste management), collaborations and internships.
+A maze you drive with brain signals: focus accelerates, calm brakes, blinks steer. No headset needed to try it.
 
-**Contact:** xyzrasp@gmail.com
+**[Play now](https://XYZ-edm.github.io/neurodrive/)** · [Code](https://github.com/XYZ-edm/neurodrive)<br>
+<sub>Runs in the browser · clip: simulated signal on autopilot</sub>
+
+<br clear="all">
+
+## Build log, 2026
+
+| When | What shipped |
+| --- | --- |
+| July | SortSense and NeuroDrive started |
+| 10 Oct | Motor mount of the sorting plate printed and assembled into the bin |
+| Oct | Arrocco Plus: first version |
+| 2 Nov | First time the camera's decision moves the motors |
+| 8 Nov | The bin starts sorting on its own at power-on |
+| 22 Nov | Interactive 3D page online |
+
+**Also open to:** internships and collaborations · xyzrasp@gmail.com
