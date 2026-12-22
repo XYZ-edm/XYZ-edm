@@ -10,9 +10,9 @@ High-school student in Italy, self-taught since 2022. **Looking for a co-founder
 Put an item on the plate. A camera recognises it, the plate turns and tips, and it lands in one of four bags.
 
 - **Mechanism:** 3D-printed rotating and tilting plate, two stepper motors driven by an Arduino
-- **Vision:** runs on an NVIDIA Jetson inside the machine, no cloud
+- **Vision:** runs on an NVIDIA Jetson, no cloud
 - **Self-levelling:** the camera reads printed markers and puts the plate back level
-- **Plug and go:** ready to sort about 34 seconds after power-on
+- **Plug and go:** ready to sort about 34 seconds after boot
 
 **[Explore it in 3D →](https://smartbin.surge.sh/en/)** · [Vision code](https://github.com/XYZ-edm/sortsense)
 
@@ -44,11 +44,11 @@ A maze you drive with brain signals: focus accelerates, calm brakes, blinks stee
 
 | When | What shipped |
 | --- | --- |
-| July | SortSense and NeuroDrive started |
-| 10 Oct | Motor mount of the sorting plate printed and assembled into the bin |
+| July | First public code for SortSense and NeuroDrive |
+| 10 Oct | Bin body built by hand, motor mount 3D-printed |
 | Oct | Arrocco Plus: first version |
 | 2 Nov | First time the camera's decision moves the motors |
-| 8 Nov | The bin starts sorting on its own at power-on |
+| 8 Nov | The bin starts sorting on its own when switched on |
 | 22 Nov | Interactive 3D page online |
 
 **Also open to:** internships and collaborations · xyzrasp@gmail.com
