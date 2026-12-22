@@ -1,6 +1,6 @@
 ### I'm Elio. I design and build working things: hardware, computer vision, software.
 
-High-school student in Italy, self-taught since 2022. **Looking for a co-founder** → xyzrasp@gmail.com
+High-school student in Italy, self-taught since 2022. Always up for meeting people who build → xyzrasp@gmail.com
 
 ## SortSense: a bin that sorts waste by itself
 
